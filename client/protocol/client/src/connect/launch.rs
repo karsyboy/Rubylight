@@ -605,6 +605,7 @@ mod tests {
         for (code, message) in [
             (503, "no application or remote monitor to resume"),
             (503, "No running app to resume"),
+            (400, "Failed to update session keys"),
         ] {
             let run = |resume_only| {
                 let transport = FakeTransport {

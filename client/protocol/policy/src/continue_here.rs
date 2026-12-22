@@ -83,7 +83,12 @@ const NOTHING_TO_RESUME: [&str; 2] = [
 /// the known words count: Rubylight answers every failure with 503 and its own text, and a resume
 /// that failed for another reason must not start the game a second time.
 pub fn nothing_to_resume(code: i32, message: &str) -> bool {
-    code == 503 && NOTHING_TO_RESUME.contains(&message.trim())
+    match code {
+        503 => NOTHING_TO_RESUME.contains(&message.trim()),
+        // Pyroshine before 0.26.0, whose session ended or is on its way out.
+        400 => message.trim() == "Failed to update session keys",
+        _ => false,
+    }
 }
 
 pub(crate) fn traced(args: &Value) -> Result<Box<dyn Subject>, String> {
